@@ -7,8 +7,12 @@ public final class PasswordValidator {
 	public static boolean hasMinLength(String password, int min) {
 		return password != null && password.length() >= min;
 	}
-	
+
 	public static boolean containsDigit(String password) {
+		if (password == null) {
+			return false;
+		}
+
 		for (char c : password.toCharArray()) {
 			if (c >= '0' && c <= '9') {
 				return true;
