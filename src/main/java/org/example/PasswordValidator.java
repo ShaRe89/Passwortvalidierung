@@ -1,8 +1,20 @@
 package org.example;
+import java.util.Set;
+import java.util.Locale;
 
 public final class PasswordValidator {
 
 	private static final int MIN_LENGTH = 8;
+
+	private static final Set<String> COMMON_PASSWORDS = Set.of(
+			"password",
+			"password123",
+			"qwerty123",
+			"admin123",
+			"passwort1",
+			"12345678",
+			"aa345678"
+	);
 
 	public static boolean hasMinLength(String password, int min) {
 		return password != null && password.length() >= min;
@@ -43,20 +55,10 @@ public final class PasswordValidator {
 
 		return false;
 	}
-	
-	private static final String[] COMMON_PASSWORDS = {
-		"Password123",
-		"Qwerty123",
-		"Admin123"
-	};
 
 	public static boolean isCommonPassword(String password) {
-		for (String common : COMMON_PASSWORDS) {
-			if (common.equalsIgnoreCase(password)) {
-				return true;
-			}
-		}
-		return false;
+		return password != null
+				&& COMMON_PASSWORDS.contains(password.trim().toLowerCase(Locale.ROOT));
 	}
 
 	public static boolean isValid(String password) {
