@@ -26,7 +26,19 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 
 ## Build
 
-    mvn clean package
+Vollständiger Build inklusive Tests:
+
+```bash
+mvn clean verify
+```
+
+JAR-Datei erstellen:
+
+```bash
+mvn package
+```
+
+Die erzeugte JAR-Datei befindet sich unter `target/*.jar`.
 
 ## Programmstart
 
