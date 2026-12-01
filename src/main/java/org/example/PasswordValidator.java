@@ -30,6 +30,16 @@ public final class PasswordValidator {
     }
 
     public static boolean isCommonPassword(String password) {
+        String[] commonPasswords = {
+            "Password123", "Qwerty123", "Admin123"
+        };
+        for (String common : commonPasswords) {
+            if (common.equalsIgnoreCase(password)) {
+                return true;
+            }
+        }
         return false;
     }
+
+
 }
