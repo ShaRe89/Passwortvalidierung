@@ -50,4 +50,18 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.isCommonPassword("Xy7k92Lm"));
     }
 
+    @Test
+    void shouldAcceptValidPassword() {
+        assertTrue(PasswordValidator.isValid("Xy7k92Lm"));
+    }
+
+    @Test
+    void shouldRejectInvalidPasswords() {
+        assertFalse(PasswordValidator.isValid("Abc123"));
+        assertFalse(PasswordValidator.isValid("Abcdefgh"));
+        assertFalse(PasswordValidator.isValid("abcdefgh1"));
+        assertFalse(PasswordValidator.isValid("ABCDEFGH1"));
+        assertFalse(PasswordValidator.isValid("Password123"));
+    }
+
 }

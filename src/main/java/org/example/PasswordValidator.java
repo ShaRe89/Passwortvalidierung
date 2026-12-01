@@ -41,5 +41,7 @@ public final class PasswordValidator {
         return false;
     }
 
-
+    public static boolean isValid(String password) {
+        return false;
+    }
 }
