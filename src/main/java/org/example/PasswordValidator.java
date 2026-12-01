@@ -149,7 +149,31 @@ public final class PasswordValidator {
 	}
 
 	public static boolean hasMinCharacterGroups(String password, int minGroups) {
-		return false;
+		if (password == null || minGroups < 1 || minGroups > 4) {
+			return false;
+		}
+
+		boolean hasUpper = false;
+		boolean hasLower = false;
+
+		for (char c : password.toCharArray()) {
+			if (c >= 'A' && c <= 'Z') {
+				hasUpper = true;
+			}
+
+			if (c >= 'a' && c <= 'z') {
+				hasLower = true;
+			}
+		}
+
+		int groups = 0;
+
+		if (hasUpper) groups++;
+		if (hasLower) groups++;
+		if (containsDigit(password)) groups++;
+		if (containsSpecialChar(password, "!@#$%^&*()-_+=?")) groups++;
+
+		return groups >= minGroups;
 	}
 
 }
