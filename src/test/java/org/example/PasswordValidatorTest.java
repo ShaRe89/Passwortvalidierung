@@ -179,4 +179,13 @@ class PasswordValidatorTest {
 		assertFalse(PasswordValidator.containsSpecialChar("Abc123!", null));
 	}
 
+	@Test
+	void shouldRejectPasswordWithoutSpecialChar() {
+		assertFalse(PasswordValidator.isValidWithSpecialChar("Secure123"));
+	}
+
+	@Test
+	void shouldAcceptPasswordWithSpecialChar() {
+		assertTrue(PasswordValidator.isValidWithSpecialChar("Secure123!"));
+	}
 }
