@@ -42,6 +42,11 @@ public final class PasswordValidator {
     }
 
     public static boolean isValid(String password) {
-        return false;
+        return hasMinLength(password, 8)
+            && containsDigit(password)
+            && containsUpperAndLower(password)
+            && !isCommonPassword(password);
     }
+
+
 }
