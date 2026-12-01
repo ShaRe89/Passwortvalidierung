@@ -78,4 +78,17 @@ class PasswordValidatorTest {
 	void shouldRejectDisallowedSpecialChar() {
 		assertFalse(PasswordValidator.containsSpecialChar("Abc123?", "!@#$"));
 	}
+
+	@Test
+	void shouldHandleLengthBoundaries() {
+		assertFalse(PasswordValidator.hasMinLength("Abc1234", 8));
+		assertTrue(PasswordValidator.hasMinLength("Abc12345", 8));
+		assertTrue(PasswordValidator.hasMinLength("Abc123456", 8));
+		assertFalse(PasswordValidator.hasMinLength("", 8));
+	}
+
+	@Test
+	void shouldRejectNullPasswordLength() {
+		assertFalse(PasswordValidator.hasMinLength(null, 8));
+	}
 }

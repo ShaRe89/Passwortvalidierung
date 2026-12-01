@@ -4,9 +4,9 @@ public final class PasswordValidator {
 
 	private static final int MIN_LENGTH = 8;
 
-    public static boolean hasMinLength(String password, int min) {
-        return password.length() >= min;
-    }
+	public static boolean hasMinLength(String password, int min) {
+		return password != null && password.length() >= min;
+	}
 	
 	public static boolean containsDigit(String password) {
 		for (char c : password.toCharArray()) {
