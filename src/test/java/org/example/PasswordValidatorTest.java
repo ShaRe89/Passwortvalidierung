@@ -2,6 +2,8 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class PasswordValidatorTest {
 
@@ -229,6 +231,25 @@ class PasswordValidatorTest {
 	void shouldRejectInvalidSpecialCharacters() {
 		assertThrows(IllegalArgumentException.class,
 				() -> PasswordValidator.generateSecurePassword(16, "abc"));
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {"Abcdef1g", "Secure123", "Xy7k92Lm"})
+	void shouldAcceptValidPasswords(String password) {
+		assertTrue(PasswordValidator.isValid(password));
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"Abc1def",
+			"Abcdefgh",
+			"abcdefg1",
+			"ABCDEFG1",
+			"Passwort1",
+			""
+	})
+	void shouldRejectInvalidPassword(String password) {
+		assertFalse(PasswordValidator.isValid(password));
 	}
 	
 }
