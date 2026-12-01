@@ -148,5 +148,25 @@ class PasswordValidatorTest {
 		assertTrue(PasswordValidator.isValid("Abc1".repeat(100)));
 		assertTrue(PasswordValidator.isValid(" Abc12345 "));
 	}
+
+	@Test
+	void shouldRejectNullPassword() {
+		assertFalse(PasswordValidator.isValid(null));
+	}
+
+	@Test
+	void shouldRejectEmptyPassword() {
+		assertFalse(PasswordValidator.isValid(""));
+	}
+
+	@Test
+	void shouldRejectNormalizedCommonPassword() {
+		assertFalse(PasswordValidator.isValid(" Passwort1 "));
+	}
+
+	@Test
+	void shouldAcceptVeryLongPassword() {
+		assertTrue(PasswordValidator.isValid("Abc123".repeat(100)));
+	}
 	
 }
