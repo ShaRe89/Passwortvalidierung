@@ -8,6 +8,7 @@ public class Main {
 
         System.out.println("1 - Validate password");
         System.out.println("2 - Generate password");
+        System.out.println("3 - Check character groups");
         System.out.print("Select option: ");
 
         String option = scanner.nextLine();
@@ -54,6 +55,30 @@ public class Main {
 
             } catch (IllegalArgumentException e) {
                 System.out.println("Invalid password length. Minimum is 8.");
+            }
+
+        } else if (option.equals("3")) {
+            System.out.print("Enter password: ");
+            String password = scanner.nextLine();
+
+            System.out.print("Minimum character groups (1-4): ");
+
+            try {
+                int groups = Integer.parseInt(scanner.nextLine());
+
+                if (groups < 1 || groups > 4) {
+                    System.out.println("Invalid group count.");
+                } else {
+                    boolean valid = PasswordValidator
+                            .hasMinCharacterGroups(password, groups);
+
+                    System.out.println(valid
+                            ? "Enough character groups."
+                            : "Not enough character groups.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid group count.");
             }
 
         } else {

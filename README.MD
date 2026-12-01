@@ -20,6 +20,7 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 - Parametrisierte JUnit-Tests mit `@ParameterizedTest` und `@ValueSource`.
 - Detaillierte Validierung mittels `ValidationResult`.
 - Ausgabe aller verletzten Passwortregeln in der Konsolenanwendung.
+- Prüfung einer frei wählbaren Mindestanzahl von Zeichengruppen (1–4).
 
 ### Technische Anforderungen
 
