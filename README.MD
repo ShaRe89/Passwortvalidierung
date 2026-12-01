@@ -14,6 +14,9 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 
 - Mindestens ein Sonderzeichen aus der erlaubten Menge: `!@#$%^&*()-_+=?`
 - Die Sonderzeichenprüfung kann beim Programmstart optional aktiviert werden.
+- Passwort-Generator mit SecureRandom.
+- Frei wählbare Passwortlänge (mindestens 8 Zeichen).
+- Generierte Passwörter erfüllen sämtliche Passwortregeln inklusive Sonderzeichen.
 
 ### Technische Anforderungen
 
