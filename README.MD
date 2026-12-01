@@ -18,6 +18,8 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 - Frei wählbare Passwortlänge (mindestens 8 Zeichen).
 - Generierte Passwörter erfüllen sämtliche Passwortregeln inklusive Sonderzeichen.
 - Parametrisierte JUnit-Tests mit `@ParameterizedTest` und `@ValueSource`.
+- Detaillierte Validierung mittels `ValidationResult`.
+- Ausgabe aller verletzten Passwortregeln in der Konsolenanwendung.
 
 ### Technische Anforderungen
 
