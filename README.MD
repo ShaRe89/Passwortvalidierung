@@ -17,6 +17,7 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 - Passwort-Generator mit SecureRandom.
 - Frei wählbare Passwortlänge (mindestens 8 Zeichen).
 - Generierte Passwörter erfüllen sämtliche Passwortregeln inklusive Sonderzeichen.
+- Parametrisierte JUnit-Tests mit `@ParameterizedTest` und `@ValueSource`.
 
 ### Technische Anforderungen
 
