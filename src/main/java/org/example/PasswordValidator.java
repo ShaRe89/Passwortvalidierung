@@ -16,6 +16,18 @@ public final class PasswordValidator {
     }
 
     public static boolean containsUpperAndLower(String password) {
-        return false;
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        for (char c : password.toCharArray()) {
+            if (c >= 'A' && c <= 'Z') {
+                hasUpper = true;
+            }
+            if (c >= 'a' && c <= 'z') {
+                hasLower = true;
+            }
+        }
+        return hasUpper && hasLower;
     }
+
+
 }
