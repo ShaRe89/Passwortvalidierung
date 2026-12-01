@@ -206,5 +206,29 @@ class PasswordValidatorTest {
 		assertTrue(PasswordValidator.isValid(password));
 		assertTrue(PasswordValidator.containsSpecialChar(password, "!@#"));
 	}
+
+	@Test
+	void shouldRejectInvalidGeneratorLength() {
+		assertThrows(IllegalArgumentException.class,
+				() -> PasswordValidator.generateSecurePassword(7, "!@#"));
+	}
+
+	@Test
+	void shouldRejectNullSpecialCharacters() {
+		assertThrows(IllegalArgumentException.class,
+				() -> PasswordValidator.generateSecurePassword(16, null));
+	}
+
+	@Test
+	void shouldRejectEmptySpecialCharacters() {
+		assertThrows(IllegalArgumentException.class,
+				() -> PasswordValidator.generateSecurePassword(16, ""));
+	}
+
+	@Test
+	void shouldRejectInvalidSpecialCharacters() {
+		assertThrows(IllegalArgumentException.class,
+				() -> PasswordValidator.generateSecurePassword(16, "abc"));
+	}
 	
 }
