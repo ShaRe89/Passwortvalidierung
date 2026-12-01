@@ -137,4 +137,16 @@ class PasswordValidatorTest {
 	void shouldRejectNullInCommonPasswordCheck() {
 		assertFalse(PasswordValidator.isCommonPassword(null));
 	}
+
+	@Test
+	void shouldHandleValidationEdgeCases() {
+		assertFalse(PasswordValidator.isValid(null));
+		assertFalse(PasswordValidator.isValid(""));
+		assertFalse(PasswordValidator.isValid("Passwort1"));
+		assertFalse(PasswordValidator.isValid("  Passwort1  "));
+		assertFalse(PasswordValidator.isValid("12345678"));
+		assertTrue(PasswordValidator.isValid("Abc1".repeat(100)));
+		assertTrue(PasswordValidator.isValid(" Abc12345 "));
+	}
+	
 }
