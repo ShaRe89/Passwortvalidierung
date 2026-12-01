@@ -15,4 +15,14 @@ class PasswordValidatorTest {
         assertTrue(PasswordValidator.hasMinLength("Abc12345", 8));
     }
 
+    @Test
+    void shouldDetectDigit() {
+        assertTrue(PasswordValidator.containsDigit("Abc123"));
+    }
+
+    @Test
+    void shouldRejectPasswordWithoutDigit() {
+        assertFalse(PasswordValidator.containsDigit("Abcdef"));
+    }
+
 }

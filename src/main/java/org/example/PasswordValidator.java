@@ -6,5 +6,7 @@ public final class PasswordValidator {
         return password.length() >= min;
     }
 
-
+    public static boolean containsDigit(String password) {
+        return false;
+    }
 }
