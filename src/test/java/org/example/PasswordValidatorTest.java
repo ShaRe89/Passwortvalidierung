@@ -168,5 +168,15 @@ class PasswordValidatorTest {
 	void shouldAcceptVeryLongPassword() {
 		assertTrue(PasswordValidator.isValid("Abc123".repeat(100)));
 	}
+
+	@Test
+	void shouldRejectNullInSpecialCharCheck() {
+		assertFalse(PasswordValidator.containsSpecialChar(null, "!@#"));
+	}
+
+	@Test
+	void shouldRejectNullAllowedCharacters() {
+		assertFalse(PasswordValidator.containsSpecialChar("Abc123!", null));
+	}
 	
 }
