@@ -64,4 +64,19 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.isValid("Password123"));
     }
 
+    @Test
+    void shouldDetectAllowedSpecialChar() {
+        assertTrue(PasswordValidator.containsSpecialChar("Abc123!", "!@#$"));
+    }
+
+    @Test
+    void shouldRejectMissingSpecialChar() {
+        assertFalse(PasswordValidator.containsSpecialChar("Abc123", "!@#$"));
+    }
+
+    @Test
+    void shouldRejectDisallowedSpecialChar() {
+        assertFalse(PasswordValidator.containsSpecialChar("Abc123?", "!@#$"));
+    }
+
 }

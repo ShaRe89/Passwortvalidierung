@@ -48,5 +48,7 @@ public final class PasswordValidator {
             && !isCommonPassword(password);
     }
 
-
+    public static boolean containsSpecialChar(String password, String allowed) {
+        return false;
+    }
 }
