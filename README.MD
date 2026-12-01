@@ -13,6 +13,7 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 ### Bonus-Kriterien
 
 - Mindestens ein Sonderzeichen aus der erlaubten Menge: `!@#$%^&*()-_+=?`
+- Die Sonderzeichenprüfung kann beim Programmstart optional aktiviert werden.
 
 ### Technische Anforderungen
 
