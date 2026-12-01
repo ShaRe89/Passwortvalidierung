@@ -31,19 +31,18 @@ public final class PasswordValidator {
 		return hasUpper && hasLower;
 	}
 	
-	public static boolean isCommonPassword(String password) {
-		String[] commonPasswords = {
-			"Password123",
-			"Qwerty123",
-			"Admin123"
-		};
+	private static final String[] COMMON_PASSWORDS = {
+		"Password123",
+		"Qwerty123",
+		"Admin123"
+	};
 
-		for (String common : commonPasswords) {
+	public static boolean isCommonPassword(String password) {
+		for (String common : COMMON_PASSWORDS) {
 			if (common.equalsIgnoreCase(password)) {
 				return true;
 			}
 		}
-
 		return false;
 	}
     
