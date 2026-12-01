@@ -19,11 +19,26 @@ public class Main {
             System.out.print("Require special character (y/n)? ");
             boolean strict = scanner.nextLine().equalsIgnoreCase("y");
 
-            boolean valid = strict
-                    ? PasswordValidator.isValidWithSpecialChar(password)
-                    : PasswordValidator.isValid(password);
+            ValidationResult result = PasswordValidator.validate(password);
 
-            System.out.println(valid ? "Password is valid." : "Password is invalid.");
+            boolean specialValid = !strict ||
+                    PasswordValidator.containsSpecialChar(
+                            password, "!@#$%^&*()-_+=?"
+                    );
+
+            if (result.valid() && specialValid) {
+                System.out.println("Password is valid.");
+            } else {
+                System.out.println("Password is invalid.");
+
+                for (String reason : result.reasons()) {
+                    System.out.println("- " + reason);
+                }
+
+                if (!specialValid) {
+                    System.out.println("- Special character required.");
+                }
+            }
 
         } else if (option.equals("2")) {
             System.out.print("Password length: ");
