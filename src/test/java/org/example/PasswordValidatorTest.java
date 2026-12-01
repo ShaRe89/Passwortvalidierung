@@ -178,5 +178,5 @@ class PasswordValidatorTest {
 	void shouldRejectNullAllowedCharacters() {
 		assertFalse(PasswordValidator.containsSpecialChar("Abc123!", null));
 	}
-	
+
 }
