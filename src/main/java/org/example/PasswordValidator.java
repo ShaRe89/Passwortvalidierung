@@ -79,4 +79,10 @@ public final class PasswordValidator {
 		}
 		return false;
 	}
+
+	public static boolean isValidWithSpecialChar(String password) {
+		return isValid(password)
+				&& containsSpecialChar(password, "!@#$%^&*()-_+=?");
+	}
+	
 }
