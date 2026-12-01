@@ -2,6 +2,8 @@ package org.example;
 
 public final class PasswordValidator {
 
+	private static final int MIN_LENGTH = 8;
+
     public static boolean hasMinLength(String password, int min) {
         return password.length() >= min;
     }
@@ -45,12 +47,12 @@ public final class PasswordValidator {
 		}
 		return false;
 	}
-    
+
 	public static boolean isValid(String password) {
-		return hasMinLength(password, 8)
-			&& containsDigit(password)
-			&& containsUpperAndLower(password)
-			&& !isCommonPassword(password);
+		return hasMinLength(password, MIN_LENGTH)
+				&& containsDigit(password)
+				&& containsUpperAndLower(password)
+				&& !isCommonPassword(password);
 	}
 	
 	public static boolean containsSpecialChar(String password, String allowed) {
