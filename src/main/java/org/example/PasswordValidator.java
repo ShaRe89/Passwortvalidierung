@@ -84,5 +84,8 @@ public final class PasswordValidator {
 		return isValid(password)
 				&& containsSpecialChar(password, "!@#$%^&*()-_+=?");
 	}
-	
+
+	public static String generateSecurePassword(int length, String allowedSpecials) {
+		return "";
+	}
 }

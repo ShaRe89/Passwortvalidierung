@@ -188,4 +188,23 @@ class PasswordValidatorTest {
 	void shouldAcceptPasswordWithSpecialChar() {
 		assertTrue(PasswordValidator.isValidWithSpecialChar("Secure123!"));
 	}
+
+	@Test
+	void shouldGenerateValidPassword() {
+		String password = PasswordValidator.generateSecurePassword(16, "!@#");
+
+		assertEquals(16, password.length());
+		assertTrue(PasswordValidator.isValid(password));
+		assertTrue(PasswordValidator.containsSpecialChar(password, "!@#"));
+	}
+
+	@Test
+	void shouldGenerateMinimumLengthPassword() {
+		String password = PasswordValidator.generateSecurePassword(8, "!@#");
+
+		assertEquals(8, password.length());
+		assertTrue(PasswordValidator.isValid(password));
+		assertTrue(PasswordValidator.containsSpecialChar(password, "!@#"));
+	}
+	
 }
