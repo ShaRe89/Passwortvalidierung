@@ -12,7 +12,7 @@ public class Main {
         System.out.print("Require special character (y/n)? ");
         boolean strict = scanner.nextLine().equalsIgnoreCase("y");
 
-        boolean valid = strictSecure123!
+        boolean valid = strict
                 ? PasswordValidator.isValidWithSpecialChar(password)
                 : PasswordValidator.isValid(password);
 
