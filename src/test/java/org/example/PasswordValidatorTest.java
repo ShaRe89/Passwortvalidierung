@@ -12,71 +12,70 @@ class PasswordValidatorTest {
 
     @Test
     void shouldAcceptPasswordWithExactlyEightCharacters() {
-        assertTrue(PasswordValidator.hasMinLength("Abc12345", 8));
+	assertTrue(PasswordValidator.hasMinLength("Abs12345", 8));
     }
+	
+	@Test
+	void shouldDetectDigit() {
+		assertTrue(PasswordValidator.containsDigit("Abc123"));
+	}
 
-    @Test
-    void shouldDetectDigit() {
-        assertTrue(PasswordValidator.containsDigit("Abc123"));
-    }
+	@Test
+	void shouldRejectPasswordWithoutDigit() {
+		assertFalse(PasswordValidator.containsDigit("Abcdef"));
+	}
+	
+	@Test
+	void shouldAcceptUpperAndLower() {
+		assertTrue(PasswordValidator.containsUpperAndLower("Abc"));
+	}
 
-    @Test
-    void shouldRejectPasswordWithoutDigit() {
-        assertFalse(PasswordValidator.containsDigit("Abcdef"));
-    }
+	@Test
+	void shouldRejectOnlyLowercase() {
+		assertFalse(PasswordValidator.containsUpperAndLower("abc"));
+	}
 
-    @Test
-    void shouldAcceptUpperAndLower() {
-        assertTrue(PasswordValidator.containsUpperAndLower("Abc"));
-    }
+	@Test
+	void shouldRejectOnlyUppercase() {
+		assertFalse(PasswordValidator.containsUpperAndLower("ABC"));
+	}
+	
+	@Test
+	void shouldDetectCommonPassword() {
+		assertTrue(PasswordValidator.isCommonPassword("Password123"));
+	}
 
-    @Test
-    void shouldRejectOnlyLowercase() {
-        assertFalse(PasswordValidator.containsUpperAndLower("abc"));
-    }
+	@Test
+	void shouldAcceptUnknownPassword() {
+		assertFalse(PasswordValidator.isCommonPassword("Xy7k92Lm"));
+	}
+	
+	@Test
+	void shouldAcceptValidPassword() {
+		assertTrue(PasswordValidator.isValid("Xy7k92Lm"));
+	}
 
-    @Test
-    void shouldRejectOnlyUppercase() {
-        assertFalse(PasswordValidator.containsUpperAndLower("ABC"));
-    }
+	@Test
+	void shouldRejectInvalidPasswords() {
+		assertFalse(PasswordValidator.isValid("Abc123"));
+		assertFalse(PasswordValidator.isValid("Abcdefgh"));
+		assertFalse(PasswordValidator.isValid("abcdefgh1"));
+		assertFalse(PasswordValidator.isValid("ABCDEFGH1"));
+		assertFalse(PasswordValidator.isValid("Password123"));
+	}
+	
+	@Test
+	void shouldDetectAllowedSpecialChar() {
+		assertTrue(PasswordValidator.containsSpecialChar("Abc123!", "!@#$"));
+	}
 
-    @Test
-    void shouldDetectCommonPassword() {
-        assertTrue(PasswordValidator.isCommonPassword("Password123"));
-    }
+	@Test
+	void shouldRejectMissingSpecialChar() {
+		assertFalse(PasswordValidator.containsSpecialChar("Abc123", "!@#$"));
+	}
 
-    @Test
-    void shouldAcceptUnknownPassword() {
-        assertFalse(PasswordValidator.isCommonPassword("Xy7k92Lm"));
-    }
-
-    @Test
-    void shouldAcceptValidPassword() {
-        assertTrue(PasswordValidator.isValid("Xy7k92Lm"));
-    }
-
-    @Test
-    void shouldRejectInvalidPasswords() {
-        assertFalse(PasswordValidator.isValid("Abc123"));
-        assertFalse(PasswordValidator.isValid("Abcdefgh"));
-        assertFalse(PasswordValidator.isValid("abcdefgh1"));
-        assertFalse(PasswordValidator.isValid("ABCDEFGH1"));
-        assertFalse(PasswordValidator.isValid("Password123"));
-    }
-
-    @Test
-    void shouldDetectAllowedSpecialChar() {
-        assertTrue(PasswordValidator.containsSpecialChar("Abc123!", "!@#$"));
-    }
-
-    @Test
-    void shouldRejectMissingSpecialChar() {
-        assertFalse(PasswordValidator.containsSpecialChar("Abc123", "!@#$"));
-    }
-
-    @Test
-    void shouldRejectDisallowedSpecialChar() {
-        assertFalse(PasswordValidator.containsSpecialChar("Abc123?", "!@#$"));
-    }
-
+	@Test
+	void shouldRejectDisallowedSpecialChar() {
+		assertFalse(PasswordValidator.containsSpecialChar("Abc123?", "!@#$"));
+	}
 }
