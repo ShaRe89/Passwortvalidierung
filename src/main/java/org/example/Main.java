@@ -9,7 +9,14 @@ public class Main {
         System.out.print("Enter password: ");
         String password = scanner.nextLine();
 
-        if (PasswordValidator.isValid(password)) {
+        System.out.print("Require special character (y/n)? ");
+        boolean strict = scanner.nextLine().equalsIgnoreCase("y");
+
+        boolean valid = strictSecure123!
+                ? PasswordValidator.isValidWithSpecialChar(password)
+                : PasswordValidator.isValid(password);
+
+        if (valid) {
             System.out.println("Password is valid.");
         } else {
             System.out.println("Password is invalid.");
