@@ -40,4 +40,14 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.containsUpperAndLower("ABC"));
     }
 
+    @Test
+    void shouldDetectCommonPassword() {
+        assertTrue(PasswordValidator.isCommonPassword("Password123"));
+    }
+
+    @Test
+    void shouldAcceptUnknownPassword() {
+        assertFalse(PasswordValidator.isCommonPassword("Xy7k92Lm"));
+    }
+
 }

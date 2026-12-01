@@ -29,5 +29,7 @@ public final class PasswordValidator {
         return hasUpper && hasLower;
     }
 
-
+    public static boolean isCommonPassword(String password) {
+        return false;
+    }
 }
