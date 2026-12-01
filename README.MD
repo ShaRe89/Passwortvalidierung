@@ -19,6 +19,25 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 - Java 25
 - Maven
 - Test-Driven Development (Red–Green–Refactor)
-- JUnit 6
+- JUnit 5
 - Implementierung mittels Arrays und Schleifen, zunächst ohne reguläre Ausdrücke
 - Continuous Integration mittels GitHub Actions
+
+## Build
+
+    mvn clean package
+
+## Programmstart
+
+```bash
+mvn compile
+java -cp target/classes org.example.Main
+```
+
+## Tests
+
+    mvn test
+
+## Continuous Integration
+
+[![CI](https://github.com/ShaRe89/Passwortvalidierung/actions/workflows/ci.yml/badge.svg)](https://github.com/ShaRe89/Passwortvalidierung/actions/workflows/ci.yml)
