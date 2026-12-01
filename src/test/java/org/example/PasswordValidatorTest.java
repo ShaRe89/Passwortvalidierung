@@ -251,5 +251,21 @@ class PasswordValidatorTest {
 	void shouldRejectInvalidPassword(String password) {
 		assertFalse(PasswordValidator.isValid(password));
 	}
-	
+
+	@Test
+	void shouldReturnNoReasonsForValidPassword() {
+		ValidationResult result = PasswordValidator.validate("Secure123");
+
+		assertTrue(result.valid());
+		assertTrue(result.reasons().isEmpty());
+	}
+
+	@Test
+	void shouldReturnReasonsForInvalidPassword() {
+		ValidationResult result = PasswordValidator.validate("abc");
+
+		assertFalse(result.valid());
+		assertEquals(3, result.reasons().size());
+	}
+
 }

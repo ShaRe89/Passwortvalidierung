@@ -123,4 +123,9 @@ public final class PasswordValidator {
 
 		return password;
 	}
+
+	public static ValidationResult validate(String password) {
+		return new ValidationResult(true, java.util.List.of());
+	}
+
 }
