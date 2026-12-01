@@ -21,6 +21,7 @@ Ein Passwort ist gültig, wenn es alle folgenden Kriterien erfüllt:
 - Detaillierte Validierung mittels `ValidationResult`.
 - Ausgabe aller verletzten Passwortregeln in der Konsolenanwendung.
 - Prüfung einer frei wählbaren Mindestanzahl von Zeichengruppen (1–4).
+- Manuelles Kompilieren und Ausführen ohne Maven erfolgreich getestet.
 
 ### Technische Anforderungen
 
