@@ -28,9 +28,12 @@ public final class PasswordValidator {
 			if (c >= 'a' && c <= 'z') {
 				hasLower = true;
 			}
+			if (hasUpper && hasLower) {
+				return true;
+			}
 		}
 
-		return hasUpper && hasLower;
+		return false;
 	}
 	
 	private static final String[] COMMON_PASSWORDS = {
