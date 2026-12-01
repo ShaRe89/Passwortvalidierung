@@ -15,5 +15,7 @@ public final class PasswordValidator {
         return false;
     }
 
-
+    public static boolean containsUpperAndLower(String password) {
+        return false;
+    }
 }

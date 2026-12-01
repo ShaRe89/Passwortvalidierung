@@ -25,4 +25,19 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.containsDigit("Abcdef"));
     }
 
+    @Test
+    void shouldAcceptUpperAndLower() {
+        assertTrue(PasswordValidator.containsUpperAndLower("Abc"));
+    }
+
+    @Test
+    void shouldRejectOnlyLowercase() {
+        assertFalse(PasswordValidator.containsUpperAndLower("abc"));
+    }
+
+    @Test
+    void shouldRejectOnlyUppercase() {
+        assertFalse(PasswordValidator.containsUpperAndLower("ABC"));
+    }
+
 }
