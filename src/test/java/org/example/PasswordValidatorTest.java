@@ -120,4 +120,21 @@ class PasswordValidatorTest {
 	void shouldRejectNullInLetterCheck() {
 		assertFalse(PasswordValidator.containsUpperAndLower(null));
 	}
+
+	@Test
+	void shouldDetectAdditionalCommonPasswords() {
+		assertTrue(PasswordValidator.isCommonPassword("Passwort1"));
+		assertTrue(PasswordValidator.isCommonPassword("12345678"));
+		assertTrue(PasswordValidator.isCommonPassword("Aa345678"));
+	}
+
+	@Test
+	void shouldNormalizeCommonPasswords() {
+		assertTrue(PasswordValidator.isCommonPassword("  PASSWORD123  "));
+	}
+
+	@Test
+	void shouldRejectNullInCommonPasswordCheck() {
+		assertFalse(PasswordValidator.isCommonPassword(null));
+	}
 }
