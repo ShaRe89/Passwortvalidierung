@@ -104,4 +104,20 @@ class PasswordValidatorTest {
 	void shouldRejectNullInDigitCheck() {
 		assertFalse(PasswordValidator.containsDigit(null));
 	}
+
+	@Test
+	void shouldRejectSingleLetter() {
+		assertFalse(PasswordValidator.containsUpperAndLower("A"));
+		assertFalse(PasswordValidator.containsUpperAndLower("a"));
+	}
+
+	@Test
+	void shouldRejectEmptyString() {
+		assertFalse(PasswordValidator.containsUpperAndLower(""));
+	}
+
+	@Test
+	void shouldRejectNullInLetterCheck() {
+		assertFalse(PasswordValidator.containsUpperAndLower(null));
+	}
 }
