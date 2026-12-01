@@ -25,6 +25,10 @@ public final class PasswordValidator {
 		boolean hasUpper = false;
 		boolean hasLower = false;
 
+		if (password == null) {
+			return false;
+		}
+
 		for (char c : password.toCharArray()) {
 			if (c >= 'A' && c <= 'Z') {
 				hasUpper = true;
