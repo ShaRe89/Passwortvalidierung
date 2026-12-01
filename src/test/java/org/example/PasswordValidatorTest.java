@@ -268,4 +268,25 @@ class PasswordValidatorTest {
 		assertEquals(3, result.reasons().size());
 	}
 
+	@ParameterizedTest
+	@ValueSource(strings = {"Abc123", "Abc!", "abc123!"})
+	void shouldAcceptThreeCharacterGroups(String password) {
+		assertTrue(PasswordValidator.hasMinCharacterGroups(password, 3));
+	}
+
+	@Test
+	void shouldRejectTwoCharacterGroups() {
+		assertFalse(PasswordValidator.hasMinCharacterGroups("abc123", 3));
+	}
+
+	@Test
+	void shouldAcceptAllFourCharacterGroups() {
+		assertTrue(PasswordValidator.hasMinCharacterGroups("Abc123!", 4));
+	}
+
+	@Test
+	void shouldRejectNullInCharacterGroups() {
+		assertFalse(PasswordValidator.hasMinCharacterGroups(null, 3));
+	}
+
 }

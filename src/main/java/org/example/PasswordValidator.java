@@ -148,4 +148,8 @@ public final class PasswordValidator {
 		return new ValidationResult(reasons.isEmpty(), List.copyOf(reasons));
 	}
 
+	public static boolean hasMinCharacterGroups(String password, int minGroups) {
+		return false;
+	}
+
 }
