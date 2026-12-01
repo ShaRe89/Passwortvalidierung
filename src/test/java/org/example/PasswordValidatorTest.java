@@ -91,4 +91,17 @@ class PasswordValidatorTest {
 	void shouldRejectNullPasswordLength() {
 		assertFalse(PasswordValidator.hasMinLength(null, 8));
 	}
+
+	@Test
+	void shouldHandleDigitBoundaries() {
+		assertTrue(PasswordValidator.containsDigit("Abc1"));
+		assertTrue(PasswordValidator.containsDigit("12345678"));
+		assertFalse(PasswordValidator.containsDigit(""));
+		assertFalse(PasswordValidator.containsDigit("Abc١"));
+	}
+
+	@Test
+	void shouldRejectNullInDigitCheck() {
+		assertFalse(PasswordValidator.containsDigit(null));
+	}
 }
