@@ -10,4 +10,9 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.hasMinLength("Abc123", 8));
     }
 
+    @Test
+    void shouldAcceptPasswordWithExactlyEightCharacters() {
+        assertTrue(PasswordValidator.hasMinLength("Abc12345", 8));
+    }
+
 }
